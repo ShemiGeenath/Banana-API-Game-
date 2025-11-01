@@ -1,3 +1,5 @@
+/* style.css */
+
 :root {
     --primary: #6a11cb;
     --secondary: #2575fc;
@@ -226,25 +228,9 @@ header {
     transform: translateY(-3px);
 }
 
-/* Button row for horizontal layout */
-.button-row {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.button-row button {
-    flex: 1;
-    min-width: 200px;
-}
-
 /* Level Selection Screen */
 #level-select-screen {
     padding: 20px;
-    text-align: center;
 }
 
 .levels-container {
@@ -252,7 +238,6 @@ header {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 25px;
     margin-top: 30px;
-    margin-bottom: 30px;
 }
 
 .level-card {
@@ -369,11 +354,6 @@ header {
     transition: width 0.5s ease;
 }
 
-.questions-count {
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-
 .question-container {
     text-align: center;
     margin-bottom: 30px;
@@ -408,13 +388,13 @@ header {
 
 .answer-container {
     display: flex;
-    flex-direction: column;
     gap: 15px;
     max-width: 500px;
     margin: 0 auto;
 }
 
 #answer-input {
+    flex-grow: 1;
     padding: 15px 20px;
     font-size: 1.2rem;
     border: none;
@@ -563,65 +543,6 @@ header {
     color: var(--danger);
 }
 
-/* Leaderboard Screen */
-#leaderboard-screen {
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.leaderboard-container {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto 30px;
-    overflow-x: auto;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 15px;
-    padding: 20px;
-    box-shadow: var(--shadow);
-}
-
-#leaderboard-table {
-    width: 100%;
-    border-collapse: collapse;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#leaderboard-table th,
-#leaderboard-table td {
-    padding: 15px;
-    text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-}
-
-#leaderboard-table th {
-    background-color: rgba(255,255,255,0.2);
-    font-size: 1.2rem;
-    color: var(--accent);
-}
-
-#leaderboard-table tr:nth-child(even) {
-    background-color: rgba(255,255,255,0.05);
-}
-
-#leaderboard-table tr:hover {
-    background-color: rgba(255,255,255,0.1);
-}
-
-#leaderboard-table tr:first-child {
-    background-color: rgba(255,215,0,0.2);
-    font-weight: bold;
-}
-
-#leaderboard-table tr:nth-child(2) {
-    background-color: rgba(192,192,192,0.2);
-}
-
-#leaderboard-table tr:nth-child(3) {
-    background-color: rgba(205,127,50,0.2);
-}
-
 /* Responsive Design */
 @media (max-width: 768px) {
     .player-stats {
@@ -644,22 +565,6 @@ header {
     .logo h1 {
         font-size: 1.8rem;
     }
-    
-    .button-row {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .button-row button {
-        width: 100%;
-        max-width: 300px;
-    }
-    
-    #leaderboard-table th,
-    #leaderboard-table td {
-        padding: 10px 5px;
-        font-size: 0.9rem;
-    }
 }
 
 @media (max-width: 480px) {
@@ -681,11 +586,5 @@ header {
     
     .level-icon {
         font-size: 2.5rem;
-    }
-    
-    #leaderboard-table th,
-    #leaderboard-table td {
-        padding: 8px 3px;
-        font-size: 0.8rem;
     }
 }
