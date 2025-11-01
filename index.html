@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quest - Adventure Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Stars -->
+    <div class="stars" id="stars-container"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <h1>Math Quest</h1>
+            </div>
+            <div class="player-stats">
+                <div class="stat">
+                    <i class="fas fa-user"></i>
+                    <span id="player-name">Adventurer</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-heart"></i>
+                    <div class="hearts" id="hearts">
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <h2>Welcome to Math Quest!</h2>
+                    <p>Embark on an epic adventure where math is your superpower! Solve problems, unlock levels, and become a math master.</p>
+                    <div class="player-setup">
+                        <input type="text" id="name-input" placeholder="Enter your adventurer name">
+                        <div class="button-row">
+                            <button id="start-game" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Begin Adventure
+                            </button>
+                            <button id="view-leaderboard" class="btn btn-secondary">
+                                <i class="fas fa-trophy"></i> View Leaderboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level Selection Screen -->
+            <div id="level-select-screen" class="screen">
+                <h2>Choose Your Adventure</h2>
+                <p>Complete levels in order to unlock new challenges!</p>
+                <div class="levels-container" id="levels-container">
+                    <!-- Levels will be dynamically generated -->
+                </div>
+                <div class="button-row">
+                    <button id="view-leaderboard-levels" class="btn btn-secondary">
+                        <i class="fas fa-trophy"></i> View Leaderboard
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="screen">
+                <div class="game-container">
+                    <div class="level-indicator">
+                        <div class="level-title" id="current-level-title">Level 1: Banana Math</div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress" id="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="questions-count" id="questions-count">1/5</div>
+                    </div>
+                    
+                    <div class="question-container">
+                        <div id="question-text">Loading your challenge...</div>
+                        <div id="question-image"></div>
+                        <div class="banana-container" id="banana-container"></div>
+                    </div>
+                    
+                    <div class="timer" id="timer">30s</div>
+                    
+                    <div class="answer-container">
+                        <input type="number" id="answer-input" placeholder="Enter your answer">
+                        <div class="button-row">
+                            <button id="check-answer" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Check
+                            </button>
+                            <button id="exit-game" class="btn btn-secondary">
+                                <i class="fas fa-door-open"></i> Exit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Level Complete Screen -->
+            <div id="level-complete-screen" class="screen">
+                <div class="completion-content">
+                    <h2>Level Complete!</h2>
+                    <p id="level-result">You've mastered this challenge!</p>
+                    <div class="stars-earned" id="stars-earned">
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                    </div>
+                    <div class="reward" id="reward">+50 Points</div>
+                    <div class="button-row">
+                        <button id="next-level" class="btn btn-primary">
+                            <i class="fas fa-arrow-right"></i> Continue Adventure
+                        </button>
+                        <button id="back-to-levels" class="btn btn-secondary">
+                            <i class="fas fa-layer-group"></i> Level Selection
+                        </button>
+                        <button id="view-leaderboard-complete" class="btn btn-secondary">
+                            <i class="fas fa-trophy"></i> Leaderboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Complete Screen -->
+            <div id="game-complete-screen" class="screen">
+                <div class="completion-content">
+                    <div class="trophy">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Congratulations!</h2>
+                    <p>You've completed all levels and become a true Math Master!</p>
+                    <p id="final-score">Your final score: 0</p>
+                    <div class="button-row">
+                        <button id="play-again" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> Play Again
+                        </button>
+                        <button id="view-leaderboard-final" class="btn btn-secondary">
+                            <i class="fas fa-trophy"></i> View Leaderboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen">
+                <div class="completion-content game-over-content">
+                    <h2>Game Over</h2>
+                    <p>You've run out of hearts! Don't give up, adventurer!</p>
+                    <p id="game-over-score">Your score: 0</p>
+                    <div class="button-row">
+                        <button id="restart-game" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                        <button id="back-to-menu" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Main Menu
+                        </button>
+                        <button id="view-leaderboard-gameover" class="btn btn-secondary">
+                            <i class="fas fa-trophy"></i> Leaderboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboard-screen" class="screen">
+                <div class="completion-content">
+                    <h2>Math Quest Leaderboard</h2>
+                    <div class="leaderboard-container" id="leaderboard-container">
+                        <table id="leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Player</th>
+                                    <th>Score</th>
+                                    <th>Level</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body">
+                                <!-- Leaderboard entries will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="button-row">
+                        <button id="back-from-leaderboard" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
